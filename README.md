@@ -6,7 +6,7 @@
 
 ## Этап 2: обучение LoRA
 
-[Открыть Colab для второго этапа](https://colab.research.google.com/github/Batyaoftheyear/diffusion-style/blob/main/colab_stage2.ipynb). Требуется T4 GPU и Drive с подготовленными данными первого этапа. Порядок запуска: окружение → тесты → фиксация выборок → три проверочных шага → обучение рангов 8, 4, 16.
+[Открыть Colab для второго этапа](https://colab.research.google.com/github/Batyaoftheyear/diffusion-style/blob/main/colab_stage2.ipynb). Требуется T4 GPU и Drive с подготовленными данными первого этапа. Порядок запуска: окружение → тесты → фиксация выборок → короткая проверка → обучение → эксперименты → метрики и галереи.
 
 В `configs/stage2.yaml` раздельно заданы `data_seed`, `train_seed` и `generation_seeds`. Исходные 24 тестовые фотографии закреплены по контрольным суммам. Для настройки добавляются 6 других фотографий COCO. Из 70 картин выделены 64 для обучения и 6 для проверки loss; 5 референсов остаются отложенными.
 
@@ -17,9 +17,20 @@ python -m pip install -r requirements-stage2.txt
 python scripts/train_lora.py --prepare-only
 python scripts/train_lora.py --smoke
 python scripts/train_lora.py --ranks 8 4 16
+python scripts/stage2.py run --phase validation --smoke
+python scripts/stage2.py run --phase validation
+python scripts/stage2.py evaluate --phase validation
+python scripts/stage2.py artifacts --phase validation
+python scripts/stage2.py run --phase test
+python scripts/stage2.py evaluate --phase test
+python scripts/stage2.py artifacts --phase test
 ```
 
-GPU-обучение второго этапа пока не подтверждено. На CPU проверены независимость seed, отсутствие пересечений, градиенты только LoRA и применение расписаний к небольшому UNet. [Протокол экспериментов](docs/stage2_protocol.md).
+GPU-запуски второго этапа пока не подтверждены. На CPU проверены независимость seed, отсутствие пересечений, градиенты только LoRA, сохранение и загрузка адаптера, а также расписания обеих ветвей в небольшом ControlNet-пайплайне. [Протокол экспериментов](docs/stage2_protocol.md).
+
+Проверочная серия содержит 126 генераций, итоговая — 312. Веса и сравнение нескольких референсов исследуются на проверочных фото; основные методы оцениваются на 24 тестовых фото с тремя seed, расписания — с seed 42. Коэффициенты по шагам сохраняются после проверки фактических значений в слоях. Результаты с постфильтром отмечаются отдельно. Сводки усредняют seed внутри фотографии, затем фотографии. Парные сравнения используют общие успешные пары.
+
+Таблицы, графики и автономные галереи находятся в `stage2/delivery/<study_id>/<phase>/`. Для просмотра HTML скачайте его из Drive и откройте в браузере. Команды демо: `python scripts/stage2.py demo --method lora` и `python scripts/stage2.py demo --method ip`. [Подготовка к защите](docs/demo.md).
 
 ## Результаты этапа 1
 

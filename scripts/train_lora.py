@@ -1,7 +1,7 @@
 """Обучение стилевой LoRA."""
 import argparse
 import _common
-from src.stage2.protocol import load_config, prepare
+from src.stage2.protocol import load_config, prepare, trained_adapter
 from src.stage2.training import train
 
 
@@ -13,9 +13,18 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
     c = load_config(args.config)
-    prepare(c)
+    cohort = prepare(c)
     if not args.prepare_only:
         for rank in args.ranks or ([8] if args.smoke else c["training"]["ranks"]):
+            if not args.smoke:
+                try:
+                    root, _ = trained_adapter(c, rank, cohort)
+                    print(f"Reusing completed rank {rank}: {root}", flush=True)
+                    continue
+                except FileNotFoundError:
+                    pass
+                except ValueError as error:
+                    print(f"Training protocol changed: {error}", flush=True)
             train(c, rank, smoke=args.smoke)
 
 

@@ -188,12 +188,14 @@ def training_root(identity):
     return work_root() / "stage2/training" / fingerprint(identity)[:20]
 
 
-def trained_adapter(c, rank):
+def trained_adapter(c, rank, cohort=None):
     pointer = read_json(work_root() / "stage2/models" / f"rank_{rank}.json")
     root = safe_path(work_root(), pointer["path"])
     info = read_json(root / "training.json")
-    cohort = load_cohort(c)
-    if info["identity"] != training_identity(c, cohort, rank) or not info.get("complete"):
+    cohort = cohort if cohort is not None else load_cohort(c)
+    expected = training_identity(c, cohort, rank)
+    actual = info["identity"]
+    if any(actual.get(key) != value for key, value in expected.items() if key != "environment") or not info.get("complete"):
         raise ValueError(f"Rank {rank} does not match the current training protocol")
     if file_sha(root / "pytorch_lora_weights.safetensors") != info["adapter_sha256"]:
         raise ValueError("Trained adapter changed")
