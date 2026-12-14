@@ -14,3 +14,6 @@ reports/
 *.ckpt
 *.safetensors
 *.npy
+
+/stage2/
+.stage2-test-deps/

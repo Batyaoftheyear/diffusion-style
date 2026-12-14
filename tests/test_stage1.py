@@ -315,7 +315,7 @@ class ManifestTests(unittest.TestCase):
 class NotebookTests(unittest.TestCase):
     def test_one_notebook_and_valid_python_cells(self):
         notebooks = list(REPO_ROOT.glob("*.ipynb"))
-        self.assertEqual([path.name for path in notebooks], ["colab_stage1.ipynb"])
+        self.assertEqual(sorted(path.name for path in notebooks), ["colab_stage1.ipynb", "colab_stage2.ipynb"])
         notebook = json.loads(notebooks[0].read_text(encoding="utf-8"))
         self.assertEqual(notebook["nbformat"], 4)
         for cell in notebook["cells"]:

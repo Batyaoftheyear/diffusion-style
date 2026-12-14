@@ -1,0 +1,23 @@
+schema_version: 2
+data_seed: 42
+train_seed: 3407
+generation_seeds: [42, 123, 777]
+validation_photos: 6
+art_validation: 6
+prompt_suffix: ", impressionist painting"
+training:
+  ranks: [4, 8, 16]
+  steps: 600
+  learning_rate: 0.0001
+  batch_size: 1
+  gradient_accumulation: 1
+  mixed_precision: fp16
+  gradient_checkpointing: true
+  checkpoint_every: 200
+  max_grad_norm: 1.0
+  target_modules: [to_q, to_k, to_v, to_out.0]
+experiments:
+  lora_scales: [0.5, 0.8, 1.0]
+  ip_scales: [0.3, 0.6, 0.9]
+  schedules: [constant, increase, decay]
+  reference_count: 5
