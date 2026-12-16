@@ -1,0 +1,190 @@
+{
+  "source_metrics_sha256": "df7a8a16f322e3f2c0c39d2c4272819431cd78c1ba2a49a76abe3b3e2579e26d",
+  "common_pairs": 71,
+  "n_photos": 24,
+  "seeds": [
+    42,
+    123,
+    777
+  ],
+  "aggregation": "seed mean within photo, then mean and sample SD over photos; intersection of all three methods",
+  "excluded": [
+    {
+      "photo_id": "coco_000000423971",
+      "seed": 42,
+      "reason": "LoRA safety checker"
+    }
+  ],
+  "cases": [
+    {
+      "method": "controlnet",
+      "case_id": "ba16980d8f10",
+      "successful_before_intersection": 72,
+      "metrics": {
+        "edge_precision": {
+          "mean": 0.8418237048322621,
+          "std": 0.1510601527306762
+        },
+        "edge_recall": {
+          "mean": 0.8802059937625706,
+          "std": 0.08052122292276664
+        },
+        "edge_f1": {
+          "mean": 0.846825981015101,
+          "std": 0.09584805010195639
+        },
+        "dino_cosine": {
+          "mean": 0.6293164107888454,
+          "std": 0.16406976722045294
+        },
+        "generation_seconds": {
+          "mean": 9.741192117548572,
+          "std": 0.3572069656213091
+        },
+        "peak_allocated_mib": {
+          "mean": 3137.3523220486113,
+          "std": 1.0939790986411833
+        }
+      }
+    },
+    {
+      "method": "lora",
+      "case_id": "8165d830511b",
+      "successful_before_intersection": 71,
+      "metrics": {
+        "edge_precision": {
+          "mean": 0.8396106690218457,
+          "std": 0.15017551610818253
+        },
+        "edge_recall": {
+          "mean": 0.8967479254844032,
+          "std": 0.05755529903644945
+        },
+        "edge_f1": {
+          "mean": 0.8553658799465541,
+          "std": 0.09514249455860413
+        },
+        "dino_cosine": {
+          "mean": 0.6095331311299714,
+          "std": 0.17078480983249208
+        },
+        "generation_seconds": {
+          "mean": 10.430450129930541,
+          "std": 0.44916999018827225
+        },
+        "peak_allocated_mib": {
+          "mean": 3140.3333875868057,
+          "std": 1.2101444230700313
+        }
+      }
+    },
+    {
+      "method": "ip",
+      "case_id": "7c78ba72e003",
+      "successful_before_intersection": 72,
+      "metrics": {
+        "edge_precision": {
+          "mean": 0.7545278241361485,
+          "std": 0.2190395139690418
+        },
+        "edge_recall": {
+          "mean": 0.8452430151640876,
+          "std": 0.09506365013002509
+        },
+        "edge_f1": {
+          "mean": 0.7683558307139775,
+          "std": 0.1439471172776095
+        },
+        "dino_cosine": {
+          "mean": 0.4730218276784234,
+          "std": 0.22767226246200142
+        },
+        "generation_seconds": {
+          "mean": 11.098353284722274,
+          "std": 0.38482841135253837
+        },
+        "peak_allocated_mib": {
+          "mean": 3187.146918402778,
+          "std": 0.5145629494388583
+        }
+      }
+    }
+  ],
+  "paired": [
+    {
+      "first": "ba16980d8f10",
+      "second": "8165d830511b",
+      "n_pairs": 71,
+      "n_photos": 24,
+      "seeds": [
+        42,
+        123,
+        777
+      ],
+      "delta": {
+        "edge_f1": {
+          "mean": 0.00853989893145317,
+          "ci95_low": -0.0005164112758873926,
+          "ci95_high": 0.019510990114610407
+        },
+        "dino_cosine": {
+          "mean": -0.019783279658873873,
+          "ci95_low": -0.03840777036863844,
+          "ci95_high": -0.001905503264814245
+        }
+      },
+      "first_method": "controlnet",
+      "second_method": "lora"
+    },
+    {
+      "first": "ba16980d8f10",
+      "second": "7c78ba72e003",
+      "n_pairs": 71,
+      "n_photos": 24,
+      "seeds": [
+        42,
+        123,
+        777
+      ],
+      "delta": {
+        "edge_f1": {
+          "mean": -0.07847015030112349,
+          "ci95_low": -0.11129892644395989,
+          "ci95_high": -0.04863451850695966
+        },
+        "dino_cosine": {
+          "mean": -0.1562945831104219,
+          "ci95_low": -0.21324471516934126,
+          "ci95_high": -0.10080394991764197
+        }
+      },
+      "first_method": "controlnet",
+      "second_method": "ip"
+    },
+    {
+      "first": "7c78ba72e003",
+      "second": "8165d830511b",
+      "n_pairs": 71,
+      "n_photos": 24,
+      "seeds": [
+        42,
+        123,
+        777
+      ],
+      "delta": {
+        "edge_f1": {
+          "mean": 0.08701004923257667,
+          "ci95_low": 0.05959704944479115,
+          "ci95_high": 0.1169481684531763
+        },
+        "dino_cosine": {
+          "mean": 0.13651130345154805,
+          "ci95_low": 0.09013131981090555,
+          "ci95_high": 0.18350239307493227
+        }
+      },
+      "first_method": "ip",
+      "second_method": "lora"
+    }
+  ]
+}

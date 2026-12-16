@@ -1,0 +1,146 @@
+{
+  "study_id": "c0e6cad6e4f84c6f0bea",
+  "identity": {
+    "cohort_id": "d0f96f10be702a19fee0",
+    "base": {
+      "schema_version": 1,
+      "resolution": 512,
+      "num_inference_steps": 30,
+      "guidance_scale": 7.5,
+      "controlnet_conditioning_scale": 1.0,
+      "ip_adapter_scale": 0.6,
+      "scheduler": "DDIM",
+      "eta": 0.0,
+      "seed": 42,
+      "canny_low_threshold": 100,
+      "canny_high_threshold": 200,
+      "dtype": "float16",
+      "cpu_offload": true,
+      "negative_prompt": "low quality, blurry, deformed",
+      "models": {
+        "sd": {
+          "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+        },
+        "controlnet": {
+          "repo": "lllyasviel/control_v11p_sd15_canny",
+          "revision": "115a470d547982438f70198e353a921996e2e819"
+        },
+        "ip_adapter": {
+          "repo": "h94/IP-Adapter",
+          "revision": "018e402774aeeddd60609b4ecdb7e298259dc729",
+          "subfolder": "models",
+          "weight_name": "ip-adapter_sd15.safetensors",
+          "image_encoder_subfolder": "models/image_encoder"
+        },
+        "dino": {
+          "repo": "facebook/dinov2-base",
+          "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+        }
+      },
+      "art": {
+        "dataset": "huggan/wikiart",
+        "revision": "d559852d2b232e0fcf195e775866964f0564f2b5",
+        "style": "Impressionism",
+        "total": 75,
+        "references": 5,
+        "scan_rows": 1500,
+        "dedup_hamming": 2
+      },
+      "coco": {
+        "dataset": "phiyodr/coco2017",
+        "revision": "036f3f8291db64d17faad9b09e59dd30bb65c4d7",
+        "count": 24
+      },
+      "metrics": {
+        "edge_tolerance_px": 2
+      }
+    },
+    "adapters": {
+      "4": {
+        "path": "stage2/training/9e22c21d535b2dcd5ab9",
+        "sha256": "dc8765ba263fe2cf2f5feddbeeb0f312039fe578a920ab5fc5338b0b29de3c23"
+      },
+      "8": {
+        "path": "stage2/training/41ca645bf51f73d1a2bf",
+        "sha256": "791f3f89053d10d28c222b6cac4eec212eb5e13b206c0d540331c3854e81a81a"
+      },
+      "16": {
+        "path": "stage2/training/89efa9525cdf0d2a6159",
+        "sha256": "8f6409fd52cfcbb01b36bb57f978744948bdeea047437ab9007fbc8b9a409e12"
+      }
+    },
+    "generation_seeds": [
+      42,
+      123,
+      777
+    ],
+    "prompt_suffix": ", impressionist painting",
+    "training": {
+      "ranks": [
+        4,
+        8,
+        16
+      ],
+      "steps": 600,
+      "learning_rate": 0.0001,
+      "batch_size": 1,
+      "gradient_accumulation": 1,
+      "mixed_precision": "fp16",
+      "gradient_checkpointing": true,
+      "checkpoint_every": 200,
+      "max_grad_norm": 1.0,
+      "target_modules": [
+        "to_q",
+        "to_k",
+        "to_v",
+        "to_out.0"
+      ]
+    },
+    "train_seed": 3407,
+    "experiments": {
+      "lora_scales": [
+        0.5,
+        0.8,
+        1.0
+      ],
+      "ip_scales": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "schedules": [
+        "constant",
+        "increase",
+        "decay"
+      ],
+      "reference_count": 5
+    },
+    "environment": {
+      "python": "3.13.18",
+      "platform": "Linux",
+      "packages": {
+        "torch": "2.8.0+cu126",
+        "torchvision": "0.23.0+cu126",
+        "diffusers": "0.35.2",
+        "transformers": "4.57.1",
+        "accelerate": "1.10.1",
+        "numpy": "2.2.6",
+        "Pillow": "11.3.0",
+        "opencv-python-headless": "4.12.0.88",
+        "opencv-python": null,
+        "datasets": "4.2.0",
+        "huggingface-hub": "0.35.3",
+        "safetensors": "0.6.2"
+      },
+      "gpu": "Tesla T4",
+      "cuda": "12.6",
+      "cudnn": 91002
+    },
+    "code": {
+      "generation.py": "0f2ccfacbc4d94d21dde8d717fbd057a8e9bf72477fbf81cbe4057392111c4e6",
+      "schedules.py": "8cf06f22758b8b576749c967b21836a4e80023a33684568c3619a3431998e0b4",
+      "plan.py": "a2b1c08522c702e084a61b4e6247cfafe85fa0316bb0130b33c69600cadcee68"
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "study_id": "c0e6cad6e4f84c6f0bea",
+  "phase": "test",
+  "evaluation_id": "e2309bf12e8e26491e75",
+  "expected_pairs": 312,
+  "processed_pairs": 216,
+  "successful_pairs": 215,
+  "skipped": [
+    {
+      "method": "lora",
+      "scale": 0.8,
+      "schedule": "constant",
+      "rank": 8,
+      "reference_id": null,
+      "case_id": "8165d830511b",
+      "phase": "test",
+      "photo_id": "coco_000000423971",
+      "seed": 42,
+      "job_id": "dd37c5f265a00808cf57"
+    }
+  ],
+  "partial": true,
+  "protocol": {
+    "model": {
+      "repo": "facebook/dinov2-base",
+      "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+    },
+    "edge_tolerance": 2,
+    "environment": {
+      "python": "3.13.18",
+      "platform": "Linux",
+      "packages": {
+        "torch": "2.8.0+cu126",
+        "torchvision": "0.23.0+cu126",
+        "diffusers": "0.35.2",
+        "transformers": "4.57.1",
+        "accelerate": "1.10.1",
+        "numpy": "2.2.6",
+        "Pillow": "11.3.0",
+        "opencv-python-headless": "4.12.0.88",
+        "opencv-python": null,
+        "datasets": "4.2.0",
+        "huggingface-hub": "0.35.3",
+        "safetensors": "0.6.2"
+      },
+      "gpu": "Tesla T4",
+      "cuda": "12.6",
+      "cudnn": 91002
+    },
+    "code": "903ea6c5b59cc3fc1db561b88426cebba24deb46540f35c08e8cc8c9bb7a7844",
+    "edge_code": "b3e2dc7ef71b13050107fe8bceb7737a2cfffee86dfca08a8b74b44cd407a975",
+    "method": "DINOv2 CLS FP32 L2; fixed processor; Chebyshev edge tolerance; seed mean then photo mean"
+  },
+  "cases": [
+    {
+      "case_id": "ba16980d8f10",
+      "method": "controlnet",
+      "rank": null,
+      "scale": 0.0,
+      "schedule": "constant",
+      "reference_id": null,
+      "expected_pairs": 72,
+      "successful_pairs": 72,
+      "failed_pairs": 0,
+      "metrics": {
+        "edge_precision": {
+          "mean": 0.842967615681788,
+          "std": 0.1497072558377825,
+          "n_photos": 24
+        },
+        "edge_recall": {
+          "mean": 0.8811260004123106,
+          "std": 0.08007322729886839,
+          "n_photos": 24
+        },
+        "edge_f1": {
+          "mean": 0.8479576647335928,
+          "std": 0.09456552176872984,
+          "n_photos": 24
+        },
+        "dino_cosine": {
+          "mean": 0.628871045853537,
+          "std": 0.16327478225209976,
+          "n_photos": 24
+        },
+        "generation_seconds": {
+          "mean": 9.735919370513848,
+          "std": 0.3494736883317292,
+          "n_photos": 24
+        },
+        "peak_allocated_mib": {
+          "mean": 3137.355577256945,
+          "std": 1.0984531781092457,
+          "n_photos": 24
+        },
+        "peak_reserved_mib": {
+          "mean": 3327.611111111111,
+          "std": 3.241736676963376,
+          "n_photos": 24
+        }
+      }
+    },
+    {
+      "case_id": "8165d830511b",
+      "method": "lora",
+      "rank": 8,
+      "scale": 0.8,
+      "schedule": "constant",
+      "reference_id": null,
+      "expected_pairs": 72,
+      "successful_pairs": 71,
+      "failed_pairs": 1,
+      "metrics": {
+        "edge_precision": {
+          "mean": 0.8396106690218458,
+          "std": 0.15017551610818253,
+          "n_photos": 24
+        },
+        "edge_recall": {
+          "mean": 0.8967479254844032,
+          "std": 0.05755529903644946,
+          "n_photos": 24
+        },
+        "edge_f1": {
+          "mean": 0.8553658799465542,
+          "std": 0.09514249455860414,
+          "n_photos": 24
+        },
+        "dino_cosine": {
+          "mean": 0.6095331311299715,
+          "std": 0.17078480983249206,
+          "n_photos": 24
+        },
+        "generation_seconds": {
+          "mean": 10.43045012993054,
+          "std": 0.44916999018827225,
+          "n_photos": 24
+        },
+        "peak_allocated_mib": {
+          "mean": 3140.333387586805,
+          "std": 1.2101444230700313,
+          "n_photos": 24
+        },
+        "peak_reserved_mib": {
+          "mean": 3327.388888888889,
+          "std": 2.6074339407228377,
+          "n_photos": 24
+        }
+      }
+    },
+    {
+      "case_id": "7c78ba72e003",
+      "method": "ip",
+      "rank": null,
+      "scale": 0.6,
+      "schedule": "constant",
+      "reference_id": "wikiart_00000798",
+      "expected_pairs": 72,
+      "successful_pairs": 72,
+      "failed_pairs": 0,
+      "metrics": {
+        "edge_precision": {
+          "mean": 0.7539202054811879,
+          "std": 0.21989466458523332,
+          "n_photos": 24
+        },
+        "edge_recall": {
+          "mean": 0.8448274064106117,
+          "std": 0.09490427252622972,
+          "n_photos": 24
+        },
+        "edge_f1": {
+          "mean": 0.7677348442434321,
+          "std": 0.14469203152669463,
+          "n_photos": 24
+        },
+        "dino_cosine": {
+          "mean": 0.47322500983779575,
+          "std": 0.22789829926563926,
+          "n_photos": 24
+        },
+        "generation_seconds": {
+          "mean": 11.07800983113893,
+          "std": 0.3293855973359085,
+          "n_photos": 24
+        },
+        "peak_allocated_mib": {
+          "mean": 3187.1469184027774,
+          "std": 0.5145629494388583,
+          "n_photos": 24
+        },
+        "peak_reserved_mib": {
+          "mean": 3347.9166666666665,
+          "std": 0.40824829046386296,
+          "n_photos": 24
+        }
+      }
+    },
+    {
+      "case_id": "a66845e1bc62",
+      "method": "lora",
+      "rank": 8,
+      "scale": 0.8,
+      "schedule": "increase",
+      "reference_id": null,
+      "expected_pairs": 24,
+      "successful_pairs": 0,
+      "failed_pairs": 24,
+      "metrics": {
+        "edge_precision": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_recall": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_f1": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "dino_cosine": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "generation_seconds": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_allocated_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_reserved_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        }
+      }
+    },
+    {
+      "case_id": "f0a1d3b3baeb",
+      "method": "ip",
+      "rank": null,
+      "scale": 0.6,
+      "schedule": "increase",
+      "reference_id": "wikiart_00000798",
+      "expected_pairs": 24,
+      "successful_pairs": 0,
+      "failed_pairs": 24,
+      "metrics": {
+        "edge_precision": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_recall": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_f1": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "dino_cosine": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "generation_seconds": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_allocated_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_reserved_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        }
+      }
+    },
+    {
+      "case_id": "479cbbe8f86e",
+      "method": "lora",
+      "rank": 8,
+      "scale": 0.8,
+      "schedule": "decay",
+      "reference_id": null,
+      "expected_pairs": 24,
+      "successful_pairs": 0,
+      "failed_pairs": 24,
+      "metrics": {
+        "edge_precision": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_recall": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_f1": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "dino_cosine": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "generation_seconds": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_allocated_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_reserved_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        }
+      }
+    },
+    {
+      "case_id": "191608e8af21",
+      "method": "ip",
+      "rank": null,
+      "scale": 0.6,
+      "schedule": "decay",
+      "reference_id": "wikiart_00000798",
+      "expected_pairs": 24,
+      "successful_pairs": 0,
+      "failed_pairs": 24,
+      "metrics": {
+        "edge_precision": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_recall": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "edge_f1": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "dino_cosine": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "generation_seconds": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_allocated_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        },
+        "peak_reserved_mib": {
+          "mean": null,
+          "std": null,
+          "n_photos": 0
+        }
+      }
+    }
+  ],
+  "aggregation": "average seeds within each photograph, then average photographs",
+  "paired_difference": "second minus first, common successful photo/seed pairs only",
+  "bootstrap": {
+    "seed": 2026,
+    "replicates": 2000,
+    "unit": "photograph",
+    "scope": "conditional on one trained adapter per rank"
+  }
+}
