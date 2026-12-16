@@ -4,6 +4,10 @@
 
 [Итоговый отчёт PDF](docs/stage2_report.pdf) · [Текст отчёта](docs/stage2_report.md) · [Сценарий защиты](docs/defense_script.md) · [Colab этапа 2](https://colab.research.google.com/github/Batyaoftheyear/diffusion-style/blob/main/colab_stage2.ipynb)
 
+[Презентация HTML](docs/presentation.html) · [Текст выступления](docs/speech.md) · [Скачать текст без разметки](docs/speech.txt)
+
+Презентация содержит 12 слайдов и все изображения. Скачайте `presentation.html` и откройте в браузере: стрелки или пробел переключают слайды, F включает полный экран. Интернет для показа не требуется. Номера разделов текста выступления соответствуют слайдам.
+
 [Отчёт этапа 1](docs/stage1_report.pdf) · [Baseline этапа 1](docs/stage1_report.md)
 
 ## Этап 2: обучение LoRA
