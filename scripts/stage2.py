@@ -6,6 +6,7 @@ from src.stage2.protocol import load_config, prepare
 from src.config import work_root
 from src.stage2.storage import check_storage
 from src.stage2.backup import automatic_backup
+from src.stage2.runtime import inference_call
 
 
 def main():
@@ -32,13 +33,13 @@ def main():
     elif args.command == "run":
         from src.stage2.generation import generate
         selection = json.loads(open(args.selection, encoding="utf-8").read()) if args.selection else None
-        generate(c, args.phase, args.limit, args.smoke, selection)
+        inference_call(generate, c, args.phase, args.limit, args.smoke, selection)
     elif args.command == "evaluate":
         from src.stage2.analysis import evaluate
         evaluate(c, args.phase, args.partial)
     elif args.command == "demo":
         from src.stage2.demo import run
-        run(c, args.method, args.photo_id, args.seed, args.rank, args.scale)
+        inference_call(run, c, args.method, args.photo_id, args.seed, args.rank, args.scale)
     elif args.command == "artifacts":
         from src.stage2.artifacts import build
         build(c, args.phase)
