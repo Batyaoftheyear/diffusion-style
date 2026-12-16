@@ -10,6 +10,7 @@ from ..preprocessing import load_rgb, save_png
 from .plan import jobs
 from .protocol import load_cohort, trained_adapter
 from .schedules import ScaleController, values
+from .backup import automatic_backup
 
 
 def open_study(c):
@@ -153,6 +154,7 @@ def generate(c, phase="validation", limit=None, smoke=False, selection=None):
     refs = {r["id"]: r for r in cohort["art"] if r["split"] == "reference"}
     groups = sorted({(row["method"], row["rank"] or 0) for row in pending})
     b = c["base"]
+    newly_processed = 0
     for method, rank in groups:
         subset = [row for row in pending if row["method"] == method and (row["rank"] or 0) == rank]
         adapter = safe_path(work_root(), study["identity"]["adapters"][str(rank)]["path"]) if method == "lora" else None
@@ -197,6 +199,9 @@ def generate(c, phase="validation", limit=None, smoke=False, selection=None):
                 save_png(path, result.images[0])
                 record.update(status="generated", output=path.relative_to(root).as_posix(), output_sha256=file_sha(path))
             write_json(root / "records" / f"{job['job_id']}.json", record)
+            newly_processed += 1
+            if newly_processed % 25 == 0:
+                automatic_backup("generation_progress")
             print(f"{phase} {method} rank={rank} scale={job['scale']} {job['schedule']} {photo['id']} seed={job['seed']}: {record['status']} {record['generation_seconds']:.1f}s", flush=True)
         del pipe
         gc.collect()

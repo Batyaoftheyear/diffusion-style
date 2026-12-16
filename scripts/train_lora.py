@@ -5,6 +5,7 @@ from src.stage2.protocol import load_config, prepare, trained_adapter
 from src.stage2.training import train
 from src.config import work_root
 from src.stage2.storage import check_storage
+from src.stage2.backup import automatic_backup
 
 
 def main():
@@ -21,8 +22,9 @@ def main():
         for rank in args.ranks or ([8] if args.smoke else c["training"]["ranks"]):
             if not args.smoke:
                 try:
-                    root, _ = trained_adapter(c, rank, cohort)
+                    root, info = trained_adapter(c, rank, cohort)
                     print(f"Reusing completed rank {rank}: {root}", flush=True)
+                    automatic_backup("rank_complete", rank, info["completed_steps"])
                     continue
                 except FileNotFoundError:
                     pass

@@ -5,6 +5,7 @@ import _common
 from src.stage2.protocol import load_config, prepare
 from src.config import work_root
 from src.stage2.storage import check_storage
+from src.stage2.backup import automatic_backup
 
 
 def main():
@@ -49,6 +50,9 @@ def main():
             path = root / f"{phase}_progress.json"
             if path.exists():
                 print(json.dumps(json.loads(path.read_text(encoding="utf-8")), ensure_ascii=False))
+
+    if args.command != "status":
+        automatic_backup(f"{args.phase}_{args.command}_complete")
 
 
 if __name__ == "__main__":

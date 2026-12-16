@@ -7,6 +7,7 @@ from ..config import fingerprint, safe_path, work_root
 from ..io import atomic_write, file_sha, read_json, write_csv, write_json
 from ..preprocessing import load_rgb
 from .protocol import load_cohort, training_identity, training_root
+from .backup import automatic_backup
 
 
 def attach_lora(unet, rank, targets):
@@ -206,6 +207,7 @@ def train(c, rank, smoke=False):
             write_json(root / "loss.json", logs)
             write_csv(root / "loss.csv", [{key: row.get(key, "") for key in ("step", "loss", "grad_norm", "learning_rate", "validation_loss")} for row in logs])
             print(f"Checkpoint rank {rank}, step {step}; held-out MSE={val:.5f}", flush=True)
+            automatic_backup("training_checkpoint", rank, step)
     state = convert_state_dict_to_diffusers(get_peft_model_state_dict(unet, adapter_name="style"))
     StableDiffusionPipeline.save_lora_weights(root, unet_lora_layers=state, safe_serialization=True)
     info.update(complete=True, adapter_sha256=file_sha(root / "pytorch_lora_weights.safetensors"),
@@ -216,6 +218,7 @@ def train(c, rank, smoke=False):
     if not smoke:
         write_json(work_root() / "stage2/models" / f"rank_{rank}.json",
                    {"path": root.relative_to(work_root()).as_posix(), "adapter_sha256": info["adapter_sha256"]})
+    automatic_backup("smoke_complete" if smoke else "rank_complete", rank, step)
     del unet, optimizer, scaler
     torch.cuda.empty_cache()
     print(f"Trained rank {rank}: {root}", flush=True)
