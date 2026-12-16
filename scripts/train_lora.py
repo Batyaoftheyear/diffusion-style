@@ -3,6 +3,8 @@ import argparse
 import _common
 from src.stage2.protocol import load_config, prepare, trained_adapter
 from src.stage2.training import train
+from src.config import work_root
+from src.stage2.storage import check_storage
 
 
 def main():
@@ -12,6 +14,7 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
+    check_storage(work_root())
     c = load_config(args.config)
     cohort = prepare(c)
     if not args.prepare_only:

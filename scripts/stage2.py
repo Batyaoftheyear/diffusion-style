@@ -3,6 +3,8 @@ import argparse
 import json
 import _common
 from src.stage2.protocol import load_config, prepare
+from src.config import work_root
+from src.stage2.storage import check_storage
 
 
 def main():
@@ -20,6 +22,8 @@ def main():
     parser.add_argument("--rank", type=int, default=8)
     parser.add_argument("--scale", type=float)
     args = parser.parse_args()
+    if args.command != "status":
+        check_storage(work_root())
     c = load_config(args.config)
     if args.command == "prepare":
         cohort = prepare(c)
