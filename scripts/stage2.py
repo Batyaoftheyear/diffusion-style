@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--partial", action="store_true")
+    parser.add_argument("--no-backup", action="store_true", help="Skip the full ZIP after this command; useful for a live demo")
     parser.add_argument("--selection", help="JSON file with rank, lora_scale, ip_scale chosen on validation")
     parser.add_argument("--method", choices=["lora", "ip"], default="lora")
     parser.add_argument("--photo-id")
@@ -52,7 +53,7 @@ def main():
             if path.exists():
                 print(json.dumps(json.loads(path.read_text(encoding="utf-8")), ensure_ascii=False))
 
-    if args.command != "status":
+    if args.command != "status" and not args.no_backup:
         automatic_backup(f"{args.phase}_{args.command}_complete")
 
 
